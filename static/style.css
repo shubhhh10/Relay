@@ -1,0 +1,352 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --paper: #faf9f6;
+  --ink: #232520;
+  --quiet: #686860;
+  --edge: #deded5;
+  --card: white;
+  --side: #f1f0eb;
+  --accent: #bc4118;
+  margin: 0;
+  display: flex;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+body.dark {
+  --paper: #191a18;
+  --ink: #faf8f2;
+  --quiet: #bfbbb2;
+  --edge: #42443f;
+  --card: #242623;
+  --side: #1f211f;
+  --accent: #ff9064;
+  color-scheme: dark;
+}
+aside {
+  background: var(--side);
+  width: 235px;
+  flex: none;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border-right: 1px solid var(--edge);
+  position: sticky;
+  top: 0;
+}
+strong,
+.line,
+header,
+.actions,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+strong {
+  font-size: 26px;
+  letter-spacing: -1px;
+  margin-bottom: 30px;
+}
+button,
+select,
+input {
+  border: 1px solid var(--edge);
+  background: var(--card);
+  color: inherit;
+  border-radius: 9px;
+  font: 500 14px inherit;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+button:hover,
+select:hover {
+  background: var(--side);
+  border-color: var(--quiet);
+}
+h4,
+small {
+  font:
+    600 11px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+h4 {
+  margin: 32px 0 13px;
+}
+footer {
+  margin-top: auto;
+  display: grid;
+  gap: 15px;
+}
+#history {
+  overflow: auto;
+  margin-bottom: 12px;
+}
+#history button,
+footer button,
+#help,
+#save {
+  background: none;
+  border: none;
+  padding: 8px 0;
+  text-align: left;
+  color: var(--quiet);
+}
+#history button {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#history button:hover,
+footer button:hover,
+#help:hover,
+#save:hover,
+a,
+.hero small,
+h1 span {
+  color: var(--accent);
+}
+main {
+  flex: 1;
+  min-width: 0;
+}
+header,
+.line {
+  justify-content: space-between;
+}
+header {
+  height: 75px;
+  padding: 0 5%;
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+  color: var(--quiet);
+}
+b {
+  color: var(--ink);
+}
+section {
+  width: min(88%, 890px);
+  margin: 7vh auto 60px;
+}
+.hero {
+  background: url(waves.svg) right top/32% auto no-repeat;
+  padding: 10px 0 15px;
+}
+h1,
+h2 {
+  font:
+    normal clamp(42px, 5vw, 70px)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+h2 {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+p {
+  color: var(--quiet);
+}
+form,
+details,
+article,
+dialog {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 19px;
+  color: inherit;
+}
+form {
+  box-shadow:
+    0 8px 24px #37261008,
+    0 2px 4px #37261007;
+}
+form:focus-within {
+  border-color: var(--accent);
+}
+textarea {
+  width: 100%;
+  font: 18px/1.6 inherit;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.55;
+  resize: vertical;
+  height: 104px;
+  min-height: 85px;
+  background: none;
+  border: none;
+  color: inherit;
+  outline: none;
+}
+.actions,
+.tools {
+  flex-wrap: wrap;
+}
+#submit,
+#close {
+  background: #c64418;
+  color: white;
+  border: none;
+  padding: 13px 21px;
+  margin-left: auto;
+}
+#submit:hover {
+  background: #ac3610;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+#note,
+#history p {
+  font-size: 13px;
+}
+#examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+#examples button {
+  text-align: left;
+  padding: 18px;
+  line-height: 1.5;
+  font-size: 15px;
+  display: grid;
+  gap: 12px;
+}
+#examples b {
+  font-size: 12px;
+  color: var(--accent);
+}
+.tools {
+  gap: 12px 26px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+article,
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+details {
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+}
+summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+pre {
+  font-size: 12px;
+}
+dialog {
+  max-width: min(460px, 92%);
+  padding: 25px;
+}
+dialog::backdrop {
+  background: #18171370;
+}
+.busy {
+  animation: pulse 1s infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 800px) {
+  body {
+    display: block;
+  }
+  aside {
+    width: 100%;
+    height: auto;
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    padding: 12px 5%;
+    gap: 8px;
+    align-items: center;
+  }
+  strong,
+  #history,
+  footer {
+    margin: 0;
+  }
+  aside h4,
+  footer small {
+    display: none;
+  }
+  #history {
+    grid-column: 1/-1;
+    grid-row: 2;
+    max-height: 76px;
+  }
+  header {
+    height: 54px;
+  }
+  section {
+    margin-top: 25px;
+  }
+  #examples {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    background-size: 25%;
+  }
+  #examples button {
+    gap: 5px;
+    padding: 12px;
+  }
+  button,
+  select,
+  #submit {
+    font-size: 12px;
+    padding: 10px;
+  }
+  form {
+    padding: 12px;
+  }
+  .actions {
+    gap: 6px;
+  }
+}
+@media (max-width: 480px) {
+  .hero {
+    background-size: 19%;
+  }
+  header span {
+    font-size: 11px;
+  }
+  strong {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busy {
+    animation: none;
+  }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relay · Research desk</title>
+  <link rel="icon" href="mark.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <aside>
+      <strong><img src="mark.svg" width="32" alt="" />Relay</strong>
+      <button id="fresh">＋　New research</button>
+      <h4>Recent runs</h4>
+      <div id="history"></div>
+      <footer>
+        <button id="theme">◐　Switch theme</button
+        ><small>Relay　 /　 Public v2</small>
+      </footer>
+    </aside>
+    <main>
+      <header>
+        <span>Workspace　 /　 <b>Research desk</b></span
+        ><button id="help">ⓘ　How it works</button>
+      </header>
+      <section>
+        <div class="hero">
+          <small>RELAY　 /　 DEVELOPER TOOLS</small>
+          <h1>Research desk<span>.</span></h1>
+          <p>
+            Compare Python packages, inspect repositories and search their
+            READMEs.
+          </p>
+        </div>
+        <form>
+          <textarea
+            maxlength="200"
+            aria-label="Research goal"
+            required
+            minlength="3"
+            id="goal"
+            placeholder="What should Relay investigate?"
+          ></textarea>
+          <div class="actions">
+            <select id="mode" aria-label="Tool selection">
+              <option value="auto">Auto · local ML</option>
+              <option value="package">Python packages</option>
+              <option value="search">GitHub search</option>
+            </select>
+            <button id="share" type="button">Copy task link</button
+            ><button id="cancel" type="button" hidden>Stop</button>
+            <button id="submit">Run research</button>
+          </div>
+        </form>
+        <p id="note" role="status"></p>
+        <div id="results" hidden>
+          <div class="line">
+            <h2>Research brief</h2>
+            <div id="exports">
+              <button id="print">Print / PDF</button>
+              <button id="save">Export text</button>
+            </div>
+          </div>
+          <div id="matrix"></div>
+          <article id="answer"></article>
+          <div id="reader" hidden>
+            <h4>Search the evidence</h4>
+            <input
+              id="query"
+              type="search"
+              aria-label="Search README passages"
+              placeholder="Try installation, authentication or testing"
+              maxlength="100"
+            />
+            <div id="matches" aria-live="polite"></div>
+          </div>
+          <h4>Tool activity</h4>
+          <div id="steps"></div>
+        </div>
+        <div id="starter">
+          <h4>Try a task</h4>
+          <div id="examples"></div>
+          <h4>Available tools</h4>
+          <div class="tools">
+            <span>◇　PyPI metadata</span><span>⑂　GitHub activity</span
+            ><span>⌕　Repository search</span><span>≡　README reader</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog>
+      <h2>How Relay works</h2>
+      <p>
+        Try “Compare requests and httpx”, “Inspect pallets/flask” or “Find
+        repositories for machine learning”. Click a sample to load it, then run
+        research.
+      </p>
+      <p>
+        A local multinomial Naive Bayes model learns from 24 short examples to
+        choose package lookup or project search. An owner/project pattern
+        triggers inspection. You can override the model in the task menu. Relay
+        uses package metadata to find repositories, checks their activity and
+        reads project descriptions. The brief uses fixed comparison rules. This
+        public edition uses no hosted language model.
+      </p>
+      <p>
+        Identifiers and search terms go directly to PyPI and GitHub. Avoid
+        private information. Each service has usage limits. If unavailable,
+        labelled saved data may appear for the sample tasks.
+      </p>
+      <p>
+        BM25 ranks matching README passages by word frequency and rarity. Check
+        the linked original for context. Recent results stay in this browser.
+        Task links contain the query and mode only. Export a brief to keep it.
+      </p>
+      <button id="close">Got it</button>
+    </dialog>
+    <script src="samples.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

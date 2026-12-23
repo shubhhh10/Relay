@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relay · Research desk</title>
+  <link rel="icon" href="/mark.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <body>
+    <aside>
+      <strong><img src="mark.svg" width="32" alt="" />Relay</strong>
+      <button id="fresh">＋　New research</button>
+      <h4>Recent runs</h4>
+      <div id="history"></div>
+      <footer>
+        <button id="theme">◐　Switch theme</button
+        ><small>Relay　 /　 v1.0</small>
+      </footer>
+    </aside>
+    <main>
+      <header>
+        <span>Workspace　 /　 <b>Research desk</b></span
+        ><button id="help">ⓘ　How it works</button>
+      </header>
+      <section>
+        <div class="hero">
+          <small>01　 /　 DEVELOPER TOOLS</small>
+          <h1>Research desk<span>.</span></h1>
+          <p>Compare packages, explore repositories and read documentation.</p>
+        </div>
+        <form>
+          <textarea
+            maxlength="650"
+            aria-label="Research goal"
+            required
+            minlength="3"
+            id="goal"
+            placeholder="What should Relay investigate?"
+          ></textarea>
+          <div class="actions">
+            <select aria-label="Research mode" id="mode">
+              <option value="demo">Offline replay</option>
+              <option value="live">OpenAI · Live</option>
+            </select>
+            <input
+              hidden
+              type="password"
+              placeholder="Workspace password"
+              aria-label="Workspace password"
+              id="token"
+            />
+            <button id="submit">Run replay　↗</button>
+          </div>
+        </form>
+        <p id="note" role="status"></p>
+        <div id="results" hidden>
+          <div class="line">
+            <h2>Research brief</h2>
+            <button id="save">↓　Export text</button>
+          </div>
+          <article id="answer"></article>
+          <h4>Tool activity</h4>
+          <div id="steps"></div>
+        </div>
+        <div id="starter">
+          <h4>Try a task</h4>
+          <div id="examples"></div>
+          <h4>Available tools</h4>
+          <div class="tools">
+            <span>◎　Web reader</span><span>⌕　GitHub search</span
+            ><span>⑂　Repository stats</span><span>◇　PyPI lookup</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog>
+      <h2>How Relay works</h2>
+      <p>
+        Offline replay walks through one recorded comparison with a prepared
+        answer. It never calls OpenAI.
+      </p>
+      <p>
+        In live mode, OpenAI chooses up to six read-only calls. Relay can read
+        GitHub, PyPI, Wikipedia and Python library pages. It cannot log in or
+        execute code.
+      </p>
+      <p>
+        Prompts and tool results go to OpenAI. Search terms and identifiers
+        reach the relevant sites. Avoid private information. Check sources
+        before relying on any recommendation.
+      </p>
+      <p>
+        The last 20 successful runs are saved on this server per browser session
+        identifier.
+      </p>
+      <button id="close">Got it</button>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
